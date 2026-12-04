@@ -1,7 +1,7 @@
 # Maintainer: CharOfString <root@charofstring.cc>
 pkgbase=gxde-top-panel-plugins
 pkgname=('gxde-top-panel-plugins' 'dde-top-panel-plugins')
-pkgver=6.1.2
+pkgver=6.1.3
 pkgrel=1
 pkgdesc='Plugins for the GXDE top panel'
 arch=('x86_64' 'aarch64')
