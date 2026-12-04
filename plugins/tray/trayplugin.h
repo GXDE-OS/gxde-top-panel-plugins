@@ -72,6 +72,8 @@ private:
     bool isSystemTrayItem(const QString &itemKey);
     QString itemKeyOfTrayWidget(AbstractTrayWidget *trayWidget);
     Dock::DisplayMode displayMode();
+    bool hasXEmbedTrayFor(const QString &sniServicePath) const;
+    void removeDuplicateSNITray(quint32 winId);
 
 private slots:
     void initXEmbed();
