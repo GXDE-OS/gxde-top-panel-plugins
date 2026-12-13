@@ -52,15 +52,3 @@ add_subdirectory("plugins")
 if (CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
     set(CMAKE_INSTALL_PREFIX /usr)
 endif ()
-
-## qm files
-file(GLOB QM_FILES "translations/*.qm")
-install(FILES ${QM_FILES}
-        DESTINATION share/dde-dock/translations)
-
-## services files
-install(FILES frame/com.deepin.dde.Dock.service
-        DESTINATION /usr/share/dbus-1/services)
-
-install(FILES gschema/com.deepin.dde.dock.module.gschema.xml
-        DESTINATION share/glib-2.0/schemas)
