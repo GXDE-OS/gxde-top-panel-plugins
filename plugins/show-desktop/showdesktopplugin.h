@@ -24,7 +24,7 @@
 
 #include "pluginsiteminterface.h"
 #include "showdesktopwidget.h"
-#include "../widgets/tipswidget.h"
+#include "../../widgets/tipswidget.h"
 
 #include <QLabel>
 

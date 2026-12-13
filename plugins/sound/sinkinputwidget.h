@@ -24,7 +24,7 @@
 
 #include "dbus/dbussinkinput.h"
 #include "componments/volumeslider.h"
-#include "../widgets/tipswidget.h"
+#include "../../widgets/tipswidget.h"
 
 #include <QFrame>
 #include <QLabel>

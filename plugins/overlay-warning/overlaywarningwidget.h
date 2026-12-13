@@ -23,7 +23,7 @@
 #ifndef PLUGINWIDGET_H
 #define PLUGINWIDGET_H
 
-#include "../../interfaces/constants.h"
+#include "constants.h"
 
 #include <QWidget>
 

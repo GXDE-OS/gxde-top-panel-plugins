@@ -35,9 +35,9 @@ target_include_directories(${PLUGIN_NAME} PUBLIC ${DtkGui_INCLUDE_DIRS}
                                                  ${DDE-Network-Utils_INCLUDE_DIRS}
                                                  ${QGSettings_INCLUDE_DIRS}
                                                  ${dbusmenu-lxqt_INCLUDE_DIRS}
-                                                 ../../interfaces
                                                  ../../frame)
 target_link_libraries(${PLUGIN_NAME} PRIVATE
+    GxdeTopPanel::Interface
     Dtk6::Gui
     Dtk6::Widget
     Dtk6::Core

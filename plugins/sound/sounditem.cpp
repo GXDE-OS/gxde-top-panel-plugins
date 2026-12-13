@@ -28,7 +28,7 @@
 #include <QApplication>
 #include <DApplication>
 #include <DDBusSender>
-#include "../widgets/tipswidget.h"
+#include "../../widgets/tipswidget.h"
 #include "../frame/util/imageutil.h"
 #include <DGuiApplicationHelper>
 

@@ -22,9 +22,8 @@ add_definitions("${QT_DEFINITIONS} -DQT_PLUGIN")
 add_library(${PLUGIN_NAME} SHARED ${SRCS} sys_monitor.qrc)
 
 set_target_properties(${PLUGIN_NAME} PROPERTIES LIBRARY_OUTPUT_DIRECTORY ./)
-target_include_directories(${PLUGIN_NAME} PUBLIC ../../interfaces)
-
 target_link_libraries(${PLUGIN_NAME} PRIVATE
+    GxdeTopPanel::Interface
     Qt6::Widgets
     Dtk6::Widget
     Dtk6::Gui

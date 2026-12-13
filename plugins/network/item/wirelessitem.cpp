@@ -22,7 +22,7 @@
 #include "wirelessitem.h"
 #include "networkplugin.h"
 #include "../frame/util/imageutil.h"
-#include "../widgets/tipswidget.h"
+#include "../../../widgets/tipswidget.h"
 #include <DGuiApplicationHelper>
 
 #include <QPainter>

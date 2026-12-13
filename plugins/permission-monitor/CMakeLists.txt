@@ -16,9 +16,9 @@ pkg_check_modules(libpulse REQUIRED libpulse)
 add_definitions("${QT_DEFINITIONS} -DQT_PLUGIN")
 add_library(${PLUGIN_NAME} SHARED ${SRCS} resources.qrc)
 set_target_properties(${PLUGIN_NAME} PROPERTIES LIBRARY_OUTPUT_DIRECTORY ../)
-target_include_directories(${PLUGIN_NAME} PUBLIC ${libpulse_INCLUDE_DIRS}
-                                                 ../../interfaces)
+target_include_directories(${PLUGIN_NAME} PUBLIC ${libpulse_INCLUDE_DIRS})
 target_link_libraries(${PLUGIN_NAME} PRIVATE
+    GxdeTopPanel::Interface
     ${libpulse_LIBRARIES}
     Dtk6::Widget
     Dtk6::Gui

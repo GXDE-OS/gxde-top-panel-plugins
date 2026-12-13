@@ -24,7 +24,7 @@
 
 #include "pluginsiteminterface.h"
 #include "onboarditem.h"
-#include "../widgets/tipswidget.h"
+#include "../../widgets/tipswidget.h"
 
 #include <QLabel>
 #include <com_deepin_dde_daemon_dock.h>

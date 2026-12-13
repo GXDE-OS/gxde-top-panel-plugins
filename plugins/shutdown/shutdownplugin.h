@@ -24,7 +24,7 @@
 
 #include "pluginsiteminterface.h"
 #include "shutdownwidget.h"
-#include "../widgets/tipswidget.h"
+#include "../../widgets/tipswidget.h"
 #include "./dbus/dbuslogin1manager.h"
 
 #include <QLabel>

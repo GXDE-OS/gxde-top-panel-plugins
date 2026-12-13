@@ -15,7 +15,7 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets)
 find_package(Dtk6Widget REQUIRED)
 find_package(PkgConfig REQUIRED)
 
-pkg_check_modules(DdeDockInterface REQUIRED dde-dock)
+pkg_check_modules(GxdeTopPanel REQUIRED gxde-top-panel)
 
 add_definitions("${QT_DEFINITIONS} -DQT_PLUGIN")
 
@@ -26,13 +26,12 @@ set_target_properties(${PLUGIN_NAME} PROPERTIES LIBRARY_OUTPUT_DIRECTORY ./)
 target_include_directories(${PLUGIN_NAME} PUBLIC
     ${Qt6Widgets_INCLUDE_DIRS}
     ${Dtk6Widget_INCLUDE_DIRS}
-    ${DdeDockInterface_INCLUDE_DIRS}
+    ${GxdeTopPanel_INCLUDE_DIRS}
 )
 
 target_link_libraries(${PLUGIN_NAME} PRIVATE
     Qt6::Widgets
     ${Dtk6Widget_LIBRARIES}
-    ${DdeDockInterface_LIBRARIES}
 )
 
 set(CMAKE_INSTALL_PREFIX "/usr")

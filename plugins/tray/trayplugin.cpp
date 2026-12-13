@@ -30,7 +30,7 @@
 #include <QGuiApplication>
 #include <QGSettings>
 
-#include "../widgets/tipswidget.h"
+#include "../../widgets/tipswidget.h"
 #include "xcb/xcb_icccm.h"
 
 #define PLUGIN_ENABLED_KEY "enable"

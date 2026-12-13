@@ -22,7 +22,7 @@
 #include "soundapplet.h"
 #include "sinkinputwidget.h"
 #include "componments/horizontalseparator.h"
-#include "../widgets/tipswidget.h"
+#include "../../widgets/tipswidget.h"
 #include "../frame/util/imageutil.h"
 #include "util/utils.h"
 #include <DGuiApplicationHelper>

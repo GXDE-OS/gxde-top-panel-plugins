@@ -21,7 +21,7 @@
 
 #include "devicecontrolwidget.h"
 #include "horizontalseperator.h"
-#include "../widgets/tipswidget.h"
+#include "../../../../widgets/tipswidget.h"
 
 #include <DHiDPIHelper>
 #include <QTimer>

@@ -19,10 +19,9 @@ add_definitions("${QT_DEFINITIONS} -DQT_PLUGIN")
 add_library(${PLUGIN_NAME} SHARED ${SRCS} network.qrc)
 set_target_properties(${PLUGIN_NAME} PROPERTIES LIBRARY_OUTPUT_DIRECTORY ../system-trays)
 target_include_directories(${PLUGIN_NAME} PUBLIC ${DDE-Network-Utils_INCLUDE_DIRS}
-
-                                                 ../../interfaces
                                                  ../../frame)
 target_link_libraries(${PLUGIN_NAME} PRIVATE
+    GxdeTopPanel::Interface
     Dtk6::Widget
     Dtk6::Core
     Qt6::Widgets

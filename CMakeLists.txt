@@ -16,6 +16,13 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 include(GNUInstallDirs)
 
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GXDE_TOP_PANEL REQUIRED gxde-top-panel>=4.0)
+add_library(GxdeTopPanel::Interface INTERFACE IMPORTED)
+set_target_properties(GxdeTopPanel::Interface PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES "${GXDE_TOP_PANEL_INCLUDE_DIRS}"
+)
+
 if (NOT (${CMAKE_BUILD_TYPE} MATCHES "Debug"))
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Ofast")
 
@@ -38,8 +45,6 @@ if (${EXIT_CODE} EQUAL 0)
     endif()
 endif()
 
-file(GLOB INTERFACES "interfaces/*.h")
-
 #add_subdirectory("frame")
 add_subdirectory("plugins")
 
@@ -52,16 +57,6 @@ endif ()
 file(GLOB QM_FILES "translations/*.qm")
 install(FILES ${QM_FILES}
         DESTINATION share/dde-dock/translations)
-
-## dev files
-install(FILES ${INTERFACES}
-        DESTINATION include/dde-dock)
-
-install(FILES "dde-dock.pc"
-        DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
-
-install(FILES "cmake/DdeDock/DdeDockConfig.cmake"
-        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/DdeDock)
 
 ## services files
 install(FILES frame/com.deepin.dde.Dock.service

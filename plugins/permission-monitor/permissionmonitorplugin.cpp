@@ -17,7 +17,7 @@
 
 #include "permissionmonitorplugin.h"
 
-#include "../widgets/tipswidget.h"
+#include "../../widgets/tipswidget.h"
 
 #include <QHBoxLayout>
 

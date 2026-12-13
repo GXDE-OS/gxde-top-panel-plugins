@@ -14,9 +14,9 @@ find_package(DFrameworkdbusQt6 CONFIG REQUIRED)
 add_definitions("${QT_DEFINITIONS} -DQT_PLUGIN")
 add_library(${PLUGIN_NAME} SHARED ${SRCS} power.qrc)
 set_target_properties(${PLUGIN_NAME} PROPERTIES LIBRARY_OUTPUT_DIRECTORY ../system-trays)
-target_include_directories(${PLUGIN_NAME} PUBLIC ${DFrameworkDBus_INCLUDE_DIRS}
-                                                 ../../interfaces)
+target_include_directories(${PLUGIN_NAME} PUBLIC ${DFrameworkDBus_INCLUDE_DIRS})
 target_link_libraries(${PLUGIN_NAME} PRIVATE
+    GxdeTopPanel::Interface
     Dtk6::Widget
     Qt6::Widgets
     Qt6::Svg

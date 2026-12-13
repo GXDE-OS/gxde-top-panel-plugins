@@ -27,13 +27,12 @@ add_library(${PLUGIN_NAME} SHARED ${SRCS} ${UIS_HDRS} ${QM_FILES} dbus/DBusMonit
 
 set_target_properties(${PLUGIN_NAME} PROPERTIES LIBRARY_OUTPUT_DIRECTORY ./)
 
-target_include_directories(${PLUGIN_NAME} PUBLIC ../../interfaces)
-
 target_compile_definitions(${PLUGIN_NAME} PUBLIC
         QT_DEBUG_NO_OUTPUT
         )
 
 target_link_libraries(${PLUGIN_NAME} PRIVATE
+        GxdeTopPanel::Interface
         Qt6::Widgets
         Dtk6::Widget
         Dtk6::Gui

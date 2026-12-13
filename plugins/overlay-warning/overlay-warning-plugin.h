@@ -25,7 +25,7 @@
 
 #include "pluginsiteminterface.h"
 #include "overlaywarningwidget.h"
-#include "../widgets/tipswidget.h"
+#include "../../widgets/tipswidget.h"
 
 #include <QLabel>
 

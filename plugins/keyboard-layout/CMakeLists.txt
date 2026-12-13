@@ -16,9 +16,9 @@ pkg_check_modules(QGSettings REQUIRED gsettings-qt6)
 add_definitions("${QT_DEFINITIONS} -DQT_PLUGIN")
 add_library(${PLUGIN_NAME} SHARED ${SRCS})
 set_target_properties(${PLUGIN_NAME} PROPERTIES LIBRARY_OUTPUT_DIRECTORY ../)
-target_include_directories(${PLUGIN_NAME} PUBLIC ${QGSettings_INCLUDE_DIRS}
-                                                 ../../interfaces)
+target_include_directories(${PLUGIN_NAME} PUBLIC ${QGSettings_INCLUDE_DIRS})
 target_link_libraries(${PLUGIN_NAME} PRIVATE
+    GxdeTopPanel::Interface
     Dtk6::Widget
     DFrameworkdbusQt6::DFrameworkdbusQt6
     ${QGSettings_LIBRARIES}

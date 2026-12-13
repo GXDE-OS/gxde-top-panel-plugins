@@ -25,7 +25,7 @@
 #include "pluginsiteminterface.h"
 #include "powerstatuswidget.h"
 #include "dbus/dbuspower.h"
-#include "../widgets/tipswidget.h"
+#include "../../widgets/tipswidget.h"
 
 #include <com_deepin_system_systempower.h>
 
