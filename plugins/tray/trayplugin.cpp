@@ -286,9 +286,10 @@ void TrayPlugin::pluginSettingsChanged()
     }
 
     if (displayMode() == Dock::DisplayMode::Fashion) {
+        // 这里只需要应用展开状态。托盘项由 addTrayWidget()/trayWidgetRemoved()
+        // 维护；重建全部托盘项会让 HoldContainer::addWrapper() 再次写回 holded_*
+        // 设置，daemon 广播后重新进入本函数，最终破坏 wrapper 并导致崩溃。
         m_fashionItem->onPluginSettingsChanged();
-        m_fashionItem->clearTrayWidgets();
-        m_fashionItem->setTrayWidgets(m_trayMap);
     }
 }
 
@@ -569,23 +570,25 @@ void TrayPlugin::trayIndicatorAdded(const QString &itemKey, const QString &indic
         return;
     }
 
-    IndicatorTray *indicatorTray = nullptr;
-    if (!m_indicatorMap.keys().contains(indicatorName)) {
-        indicatorTray = new IndicatorTray(indicatorName);
-        m_indicatorMap[indicatorName] = indicatorTray;
-    } else {
-        indicatorTray = m_indicatorMap[itemKey];
+    IndicatorTray *indicatorTray = m_indicatorMap.value(indicatorName, nullptr);
+    if (indicatorTray) {
+        return;
     }
 
+    indicatorTray = new IndicatorTray(indicatorName);
+    m_indicatorMap[indicatorName] = indicatorTray;
+
+    // Qt::UniqueConnection 只能用于指向成员函数的槽，不能用于 lambda；
+    // 这里只在新建 IndicatorTray 时连接一次，因此不需要 UniqueConnection。
     connect(indicatorTray, &IndicatorTray::delayLoaded,
-    indicatorTray, [ = ]() {
+            indicatorTray, [ = ]() {
         addTrayWidget(itemKey, indicatorTray->widget());
-    }, Qt::UniqueConnection);
+    });
 
     connect(indicatorTray, &IndicatorTray::removed, this, [ = ] {
         trayRemoved(itemKey);
         indicatorTray->removeWidget();
-    }, Qt::UniqueConnection);
+    });
 }
 
 void TrayPlugin::trayRemoved(const QString &itemKey, const bool deleteObject)
